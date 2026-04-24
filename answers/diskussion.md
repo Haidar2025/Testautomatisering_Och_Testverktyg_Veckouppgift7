@@ -4,7 +4,7 @@
 
 ### 1a – Vilka strängar matchas av `"ab"` ?
 
-| Sträng       | Matchas? | Förklaring                                              |
+| Sträng      | Matchas? | Förklaring                                              |
 |-------------|----------|---------------------------------------------------------|
 | `"a b"`     | ❌ Nej   | Det finns ett mellanslag mellan a och b, matchar inte "ab" som sammanhängande |
 | `"aBBa"`    | ❌ Nej   | Regex är skiftlägeskänsligt, "aB" ≠ "ab"               |
@@ -32,8 +32,8 @@ likadana. Uttrycket `(?i)nisse` fungerar också i Python-regex-syntax.
 Mönstret `a*n` betyder: noll eller flera 'a', följt av ett 'n'.
 
 | Sträng       | Matchas? | Förklaring                                              |
-|-------------|----------|---------------------------------------------------------|
-| `"an"`      | ✅ Ja    | Innehåller "an" (ett a följt av n)                      |
+|--------------|----------|--------------------------------------------------------|
+| `"an"`       | ✅ Ja    | Innehåller "an" (ett a följt av n)                     |
 | `"amerikan"` | ✅ Ja   | Innehåller "an" i slutet (amerik**an**)                 |
 | `"naturlig"` | ✅ Ja   | Innehåller "n" (a* = noll a:n är OK, sen 'n' i starten) |
 | `"annandag"` | ✅ Ja   | Innehåller "ann" → har 'an' och 'n' vid flera ställen   |
@@ -72,9 +72,9 @@ Mönstret `je.+e` betyder: "je", sedan ett eller flera valfria tecken (`.+`), se
 
 Mönstret `\san?\s` betyder: whitespace, 'a', valfritt 'n' (`n?`), whitespace.
 
-| Sträng            | Matchas? | Förklaring                                              |
+| Sträng           | Matchas? | Förklaring                                              |
 |------------------|----------|---------------------------------------------------------|
-| `"sansad"`       | ❌ Nej   | Inget mellanslag runt 'a'                               |
+| `"sansad"`       | ❌ Nej   | Inget mellanslag runt 'a'                              |
 | `" annan "`      | ✅ Ja    | Innehåller " an" + " " → " an " matchar                |
 | `"    an   na   an   "` | ✅ Ja | Innehåller " an " med mellanslag runt (tredje förekomsten) |
 | `"be a darling"` | ✅ Ja    | Innehåller " a " → `\sa?\s` matchar                    |
